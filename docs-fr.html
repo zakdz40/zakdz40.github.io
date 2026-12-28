@@ -1,1 +1,280 @@
-<!doctype html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intégrations | REZAIKIA SMART LIFE</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png"></head><body><header><strong>REZAIKIA SMART LIFE</strong><div class="langs"><a href="docs.html">EN</a> <a href="docs-fr.html">FR</a> <a href="docs-ar.html">AR</a></div></header><nav><a href="index-fr.html">Accueil</a><a href="products-fr.html">Produits</a><a href="docs-fr.html">Intégrations</a><a href="privacy-fr.html">Confidentialité</a><a href="terms-fr.html">Conditions</a><a href="support-fr.html">Assistance</a></nav><main><img src="logo.png" alt="REZAIKIA SMART LIFE"><small>ALGERIA · DIGITAL INNOVATION</small><h1>Intégrations IA</h1><article>Un connecteur MCP envisagé portera sur le suivi des projets, les diagnostics, les rapports et les tâches autorisées. Aucun accès public ni approbation Muse à ce jour.</article></main><footer>© 2026 REZAIKIA SMART LIFE · <a href="privacy-fr.html">Confidentialité</a> · <a href="terms-fr.html">Conditions</a></footer></body></html>
+
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Documentation technique du connecteur REZAIKIA Secure MCP Bridge.">
+    <title>Documentation MCP | REZAIKIA SMART LIFE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png">
+    <style>
+        .technical-docs {
+            text-align: left;
+            line-height: 1.8;
+        }
+        .technical-docs h2 {
+            color: #f4cc70;
+            margin-top: 30px;
+        }
+        .technical-docs code {
+            overflow-wrap: anywhere;
+            color: #f4cc70;
+        }
+        .technical-docs li {
+            margin-bottom: 8px;
+        }
+        .technical-docs a {
+            overflow-wrap: anywhere;
+        }
+        .doc-status {
+            border: 1px solid #c9a34e;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <strong>REZAIKIA SMART LIFE</strong>
+    <div class="langs">
+        <a href="docs.html">EN</a>
+        <a href="docs-fr.html">FR</a>
+        <a href="docs-ar.html">AR</a>
+    </div>
+</header>
+
+<nav>
+    <a href="index-fr.html">Accueil</a>
+    <a href="products-fr.html">Produits</a>
+    <a href="docs-fr.html">Intégrations</a>
+    <a href="privacy-fr.html">Confidentialité</a>
+    <a href="terms-fr.html">Conditions</a>
+    <a href="support-fr.html">Assistance</a>
+</nav>
+
+<main>
+    <img src="logo.png" alt="REZAIKIA SMART LIFE">
+    <small>ALGÉRIE · INNOVATION NUMÉRIQUE</small>
+
+    <h1>REZAIKIA Secure MCP</h1>
+    <p>Documentation technique — Version 0.4.0</p>
+
+    <article class="technical-docs">
+
+        <div class="doc-status">
+            <strong>Version de développement</strong>
+            <p>
+                Ce connecteur est en cours de développement.
+                L'accès public n'est pas encore disponible.
+                Aucune approbation de Muse ni aptitude à la
+                production n'est revendiquée.
+            </p>
+        </div>
+
+        <h2>1. Présentation générale</h2>
+
+        <p>
+            REZAIKIA Secure MCP Bridge est une intégration
+            d'intelligence artificielle développée par
+            REZAIKIA SMART LIFE, une initiative technologique
+            indépendante basée en Algérie.
+        </p>
+
+        <p>
+            Elle est conçue pour faciliter la supervision
+            contrôlée des projets, les diagnostics,
+            l'accès aux rapports approuvés et la proposition
+            de tâches de développement au moyen du
+            Model Context Protocol (MCP).
+        </p>
+
+        <h2>2. Spécifications techniques</h2>
+
+        <ul>
+            <li>Connecteur : REZAIKIA Secure MCP Bridge</li>
+            <li>Version : 0.4.0</li>
+            <li>Protocole : Model Context Protocol (MCP)</li>
+            <li>Transport : Streamable HTTP</li>
+            <li>Transport externe : HTTPS</li>
+            <li>Environnement d'exécution : Python</li>
+            <li>Fournisseur d'authentification : Auth0</li>
+            <li>Cadre d'autorisation : OAuth 2.0</li>
+        </ul>
+
+        <h2>3. Point d'accès MCP</h2>
+
+        <p>Adresse de développement :</p>
+
+        <code>https://embody-canned-caravan.ngrok-free.dev/mcp</code>
+
+        <p>
+            Le connecteur est actuellement hébergé dans
+            un environnement de développement.
+            Sa disponibilité dépend du fonctionnement
+            du système hôte et du tunnel HTTPS.
+        </p>
+
+        <h2>4. Authentification et autorisation</h2>
+
+        <p>
+            Les requêtes adressées au point d'accès MCP
+            protégé nécessitent un jeton d'accès Bearer valide.
+        </p>
+
+        <p>
+            Les métadonnées de la ressource protégée OAuth
+            sont disponibles au chemin suivant lorsque
+            le serveur est en ligne :
+        </p>
+
+        <code>/.well-known/oauth-protected-resource/mcp</code>
+
+        <p>
+            Le fournisseur d'identité annonce la prise
+            en charge du flux Authorization Code et de
+            PKCE S256. L'enregistrement des clients et
+            la compatibilité complète de l'authentification
+            avec Muse restent à valider.
+        </p>
+
+        <h2>5. Portées d'autorisation</h2>
+
+        <ul>
+            <li>
+                <code>status:read</code> —
+                Destinée à la consultation de l'état
+                des projets et aux diagnostics.
+            </li>
+            <li>
+                <code>reports:read</code> —
+                Destinée à l'accès autorisé aux rapports.
+            </li>
+            <li>
+                <code>tasks:propose</code> —
+                Destinée à la soumission de propositions
+                de tâches.
+            </li>
+        </ul>
+
+        <p>
+            L'application effective des autorisations
+            et l'isolation des permissions doivent faire
+            l'objet de tests de sécurité complémentaires.
+        </p>
+
+        <h2>6. Fonctionnalités du connecteur</h2>
+
+        <ul>
+            <li>Vérification de la connectivité et de l'état du serveur.</li>
+            <li>Supervision et diagnostic des projets.</li>
+            <li>Consultation de la liste des rapports approuvés.</li>
+            <li>Lecture des rapports approuvés.</li>
+            <li>Soumission de propositions de tâches de développement.</li>
+        </ul>
+
+        <p>
+            Les schémas définitifs des outils et leurs
+            exigences d'autorisation seront validés
+            avant toute mise à disposition publique.
+        </p>
+
+        <h2>7. Approbation humaine</h2>
+
+        <p>
+            Le connecteur est conçu pour séparer la
+            proposition d'une tâche de son exécution.
+            Les tâches proposées doivent, selon cette
+            conception, faire l'objet d'une approbation
+            humaine indépendante avant leur exécution.
+        </p>
+
+        <h2>8. Sécurité et confidentialité</h2>
+
+        <p>Nos objectifs de sécurité comprennent :</p>
+
+        <ul>
+            <li>Accès authentifié.</li>
+            <li>Principe du moindre privilège.</li>
+            <li>Accès limité aux rapports approuvés.</li>
+            <li>Approbation humaine avant l'exécution des tâches.</li>
+            <li>Protection des identifiants et des données privées.</li>
+            <li>Isolation des données de test et de production.</li>
+        </ul>
+
+        <p>
+            Les données internes des projets, les informations
+            personnelles et les identifiants ne doivent pas
+            être exposés aux utilisateurs non autorisés.
+        </p>
+
+        <p>
+            Consultez notre
+            <a href="privacy-fr.html">Politique de confidentialité</a>
+            et nos
+            <a href="terms-fr.html">Conditions d'utilisation</a>.
+        </p>
+
+        <h2>9. Exemples de requêtes</h2>
+
+        <ul>
+            <li>Vérifier l'état actuel de mon projet REZAIKIA.</li>
+            <li>Afficher les rapports approuvés auxquels j'ai accès.</li>
+            <li>Lire et résumer un rapport de développement approuvé.</li>
+            <li>Vérifier la connectivité de REZAIKIA Secure MCP Bridge.</li>
+            <li>Proposer une tâche de développement pour examen et approbation humaine.</li>
+        </ul>
+
+        <h2>10. État de validation</h2>
+
+        <ul>
+            <li>Démarrage du serveur MCP local : vérifié.</li>
+            <li>Connectivité HTTPS externe : vérifiée.</li>
+            <li>Rejet des requêtes non authentifiées : vérifié (HTTP 401).</li>
+            <li>Découverte de la ressource protégée OAuth : vérifiée (HTTP 200).</li>
+            <li>Découverte du fournisseur d'identité : vérifiée.</li>
+            <li>Appels authentifiés des outils de bout en bout : à valider.</li>
+            <li>Isolation des permissions : à valider.</li>
+            <li>Compatibilité avec Muse : à valider.</li>
+        </ul>
+
+        <h2>11. Accès et disponibilité</h2>
+
+        <p>
+            Le connecteur est actuellement destiné à un
+            environnement contrôlé de développement et de test.
+            Les limites d'utilisation en production, les
+            engagements de disponibilité et les modalités
+            d'accès public ne sont pas encore établis.
+        </p>
+
+        <p>
+            Le connecteur n'accepte actuellement aucun paiement.
+        </p>
+
+        <h2>12. Assistance technique</h2>
+
+        <p>
+            Pour toute question technique, demande
+            d'intégration ou préoccupation relative
+            à la sécurité, veuillez consulter notre
+            <a href="support-fr.html">page d'assistance</a>.
+        </p>
+
+        <p>
+            <small>Dernière mise à jour : 28 décembre 2026.</small>
+        </p>
+
+    </article>
+</main>
+
+<footer>
+    © 2026 REZAIKIA SMART LIFE ·
+    <a href="privacy-fr.html">Confidentialité</a> ·
+    <a href="terms-fr.html">Conditions</a>
+</footer>
+
+</body>
+</html>

@@ -1,1 +1,266 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integrations | REZAIKIA SMART LIFE</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png"></head><body><header><strong>REZAIKIA SMART LIFE</strong><div class="langs"><a href="docs.html">EN</a> <a href="docs-fr.html">FR</a> <a href="docs-ar.html">AR</a></div></header><nav><a href="index.html">Home</a><a href="products.html">Products</a><a href="docs.html">Integrations</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav><main><img src="logo.png" alt="REZAIKIA SMART LIFE"><small>ALGERIA · DIGITAL INNOVATION</small><h1>AI integrations</h1><article>A proposed MCP connector will focus on project status, diagnostics, reports and approved task tracking. Public access is not yet available; no Muse approval is claimed.</article></main><footer>© 2026 REZAIKIA SMART LIFE · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer></body></html>
+
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Technical documentation for REZAIKIA Secure MCP Bridge.">
+    <title>MCP Documentation | REZAIKIA SMART LIFE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png">
+    <style>
+        .technical-docs {
+            text-align: left;
+            line-height: 1.8;
+        }
+        .technical-docs h2 {
+            color: #f4cc70;
+            margin-top: 30px;
+        }
+        .technical-docs code {
+            overflow-wrap: anywhere;
+            color: #f4cc70;
+        }
+        .technical-docs li {
+            margin-bottom: 8px;
+        }
+        .technical-docs a {
+            overflow-wrap: anywhere;
+        }
+        .doc-status {
+            border: 1px solid #c9a34e;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <strong>REZAIKIA SMART LIFE</strong>
+    <div class="langs">
+        <a href="docs.html">EN</a>
+        <a href="docs-fr.html">FR</a>
+        <a href="docs-ar.html">AR</a>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="docs.html">Integrations</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="support.html">Support</a>
+</nav>
+
+<main>
+    <img src="logo.png" alt="REZAIKIA SMART LIFE">
+    <small>ALGERIA · DIGITAL INNOVATION</small>
+
+    <h1>REZAIKIA Secure MCP</h1>
+    <p>Technical Documentation — Version 0.4.0</p>
+
+    <article class="technical-docs">
+
+        <div class="doc-status">
+            <strong>Development Preview</strong>
+            <p>
+                This connector is under development.
+                Public access is not yet available.
+                No Muse approval or production readiness is claimed.
+            </p>
+        </div>
+
+        <h2>1. Overview</h2>
+
+        <p>
+            REZAIKIA Secure MCP Bridge is an AI integration
+            developed by REZAIKIA SMART LIFE, an independent
+            technology initiative based in Algeria.
+        </p>
+
+        <p>
+            It is designed to support controlled project
+            supervision, diagnostics, approved report access
+            and development task proposals through the
+            Model Context Protocol (MCP).
+        </p>
+
+        <h2>2. Technical Specifications</h2>
+
+        <ul>
+            <li>Connector: REZAIKIA Secure MCP Bridge</li>
+            <li>Version: 0.4.0</li>
+            <li>Protocol: Model Context Protocol (MCP)</li>
+            <li>Transport: Streamable HTTP</li>
+            <li>External transport: HTTPS</li>
+            <li>Runtime: Python</li>
+            <li>Authentication provider: Auth0</li>
+            <li>Authorization framework: OAuth 2.0</li>
+        </ul>
+
+        <h2>3. MCP Endpoint</h2>
+
+        <p>Development endpoint:</p>
+
+        <code>https://embody-canned-caravan.ngrok-free.dev/mcp</code>
+
+        <p>
+            The endpoint is currently hosted in a development
+            environment. Availability depends on the host
+            system and HTTPS tunnel being online.
+        </p>
+
+        <h2>4. Authentication and Authorization</h2>
+
+        <p>
+            Requests to the protected MCP endpoint require
+            authentication using a valid bearer access token.
+        </p>
+
+        <p>
+            OAuth protected resource metadata is available
+            at the following path when the server is online:
+        </p>
+
+        <code>/.well-known/oauth-protected-resource/mcp</code>
+
+        <p>
+            Authorization Code and PKCE S256 are advertised
+            by the identity provider. Client registration
+            and end-to-end Muse authentication compatibility
+            remain subject to validation.
+        </p>
+
+        <h2>5. Supported Permission Scopes</h2>
+
+        <ul>
+            <li>
+                <code>status:read</code> —
+                Intended for project status and diagnostics.
+            </li>
+            <li>
+                <code>reports:read</code> —
+                Intended for authorized report access.
+            </li>
+            <li>
+                <code>tasks:propose</code> —
+                Intended for submitting task proposals.
+            </li>
+        </ul>
+
+        <p>
+            Scope enforcement and permission isolation
+            are subject to further security testing.
+        </p>
+
+        <h2>6. Connector Capabilities</h2>
+
+        <ul>
+            <li>Bridge connectivity and status checks.</li>
+            <li>Project supervision and diagnostics.</li>
+            <li>Listing approved reports.</li>
+            <li>Reading approved reports.</li>
+            <li>Submitting development task proposals.</li>
+        </ul>
+
+        <p>
+            The final tool schemas and their authorization
+            requirements will be validated before public release.
+        </p>
+
+        <h2>7. Human Approval</h2>
+
+        <p>
+            The connector is designed to separate task
+            proposals from task execution. Proposed tasks
+            are intended to require independent human approval
+            before execution.
+        </p>
+
+        <h2>8. Security and Privacy</h2>
+
+        <p>Our security design objectives include:</p>
+
+        <ul>
+            <li>Authenticated access.</li>
+            <li>Least-privilege authorization.</li>
+            <li>Restricted access to approved reports.</li>
+            <li>Human approval for task execution.</li>
+            <li>Protection of credentials and private data.</li>
+            <li>Isolation of reviewer and production data.</li>
+        </ul>
+
+        <p>
+            Internal project data, personal information
+            and credentials must not be exposed to
+            unauthorized users.
+        </p>
+
+        <p>
+            See our <a href="privacy.html">Privacy Policy</a>
+            and <a href="terms.html">Terms of Service</a>.
+        </p>
+
+        <h2>9. Example Prompts</h2>
+
+        <ul>
+            <li>Check the current status of my REZAIKIA project.</li>
+            <li>List the approved project reports available to me.</li>
+            <li>Read and summarize an approved development report.</li>
+            <li>Check the connectivity of the REZAIKIA Secure MCP Bridge.</li>
+            <li>Propose a development task for human review and approval.</li>
+        </ul>
+
+        <h2>10. Validation Status</h2>
+
+        <ul>
+            <li>Local MCP server startup: verified.</li>
+            <li>External HTTPS connectivity: verified.</li>
+            <li>Unauthenticated request rejection: verified (HTTP 401).</li>
+            <li>OAuth protected resource discovery: verified (HTTP 200).</li>
+            <li>Identity provider discovery: verified.</li>
+            <li>End-to-end authenticated tool calls: pending validation.</li>
+            <li>Permission isolation: pending validation.</li>
+            <li>Muse compatibility: pending validation.</li>
+        </ul>
+
+        <h2>11. Access and Availability</h2>
+
+        <p>
+            The connector is currently intended for
+            controlled development and testing.
+            Production rate limits, service availability
+            commitments and public access policies
+            have not yet been established.
+        </p>
+
+        <p>
+            The connector does not currently accept payments.
+        </p>
+
+        <h2>12. Support</h2>
+
+        <p>
+            For technical questions, integration requests
+            or security concerns, please visit our
+            <a href="support.html">Support page</a>.
+        </p>
+
+        <p>
+            <small>Last updated: December 28, 2026.</small>
+        </p>
+
+    </article>
+</main>
+
+<footer>
+    © 2026 REZAIKIA SMART LIFE ·
+    <a href="privacy.html">Privacy</a> ·
+    <a href="terms.html">Terms</a>
+</footer>
+
+</body>
+</html>
